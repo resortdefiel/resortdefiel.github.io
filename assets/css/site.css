@@ -22,7 +22,8 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--step-0)/1.6 var(--f-body);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+html,body{overflow-x:clip}
+body{margin:0;-webkit-tap-highlight-color:transparent;background:var(--bg);color:var(--ink);font:400 var(--step-0)/1.6 var(--f-body);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--wave);text-underline-offset:.18em;text-decoration-thickness:1.5px}
 a:hover{color:var(--tide)}
@@ -133,8 +134,9 @@ section{position:relative}
 .facts li{background:var(--foam);color:var(--tide);border-radius:999px;padding:.4em .85em;font-weight:600;font-size:.92rem}
 
 /* Planner */
-.planner{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(16px,3vw,32px);align-items:start}
-@media (max-width:900px){.planner{grid-template-columns:1fr}}
+.planner{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
+.planner > *,.row > *,.split > *,.room > *{min-width:0}
+@media (max-width:900px){.planner{grid-template-columns:minmax(0,1fr)}}
 .pl-panel{background:var(--paper);border-radius:var(--r-panel);padding:clamp(18px,3vw,30px);box-shadow:var(--shadow);color:var(--ink)}
 .pl-panel h3,.sec--tide .pl-panel h3{margin-bottom:.8em;color:var(--tide)}
 .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:0 0 22px;padding:0;border:0}
@@ -151,7 +153,7 @@ section{position:relative}
 .row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 @media (max-width:560px){.row{grid-template-columns:1fr 1fr}.row .f-guests{grid-column:1/-1}}
 .field label{display:block;font-weight:650;font-size:.9rem;margin-bottom:6px;color:var(--ink-2)}
-.field input,.field select{width:100%;font:500 1rem var(--f-body);padding:.7em .8em;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);min-height:48px}
+.field input,.field select{width:100%;min-width:0;-webkit-appearance:none;appearance:none;font:500 1rem var(--f-body);padding:.7em .8em;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);min-height:48px}
 .field input:focus,.field select:focus{border-color:var(--tide);outline:none}
 .stepper{display:flex;align-items:center;border:2px solid var(--line);border-radius:12px;min-height:48px;overflow:hidden;background:#fff}
 .stepper button{width:46px;align-self:stretch;border:0;background:var(--foam);color:var(--tide);font:700 1.3rem var(--f-body);cursor:pointer}
@@ -202,6 +204,10 @@ section{position:relative}
 .dots button[aria-current="true"]::before{width:20px;background:#fff}
 .room h2{font-size:var(--step-2);margin-bottom:.2em}
 
+/* Home room cards */
+.room-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.masonry--amen{margin-top:28px;columns:5 180px}
+
 /* Amenities */
 .amen{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;list-style:none;padding:0;margin:0}
 .amen li{display:flex;align-items:center;gap:12px;background:var(--paper);border-radius:14px;padding:14px 16px;font-weight:600;border:1px solid var(--line)}
@@ -229,7 +235,7 @@ section{position:relative}
 .masonry button{display:block;padding:0;border:0;background:none;width:100%;cursor:zoom-in}
 .masonry img{width:100%;transition:transform .5s ease}
 .masonry button:hover img{transform:scale(1.035)}
-.more{text-align:center;margin-top:24px}
+.more{text-align:center;margin:28px auto 0;max-width:none}
 
 /* Lightbox */
 .lb{position:fixed;inset:0;z-index:200;background:rgba(6,26,36,.96);display:grid;grid-template-rows:auto minmax(0,1fr) auto;color:#fff;opacity:0;visibility:hidden;transition:opacity .25s}
@@ -311,10 +317,10 @@ section{position:relative}
 .site-foot ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .site-foot .brand{color:#fff;margin-bottom:12px}
 .site-foot .brand small{color:#CFE6EC}
-.copy{border-top:1px solid rgba(255,255,255,.12);margin-top:36px;padding-top:20px;font-size:.88rem;opacity:.8}
+.copy{max-width:none;border-top:1px solid rgba(255,255,255,.12);margin-top:36px;padding-top:20px;font-size:.88rem;opacity:.8}
 
 /* Sticky mobile action bar */
-.actbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;gap:8px;padding:8px;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-radius:18px;box-shadow:0 10px 30px rgba(11,79,108,.28);transform:translateY(130%);transition:transform .3s ease}
+.actbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:none;gap:8px;padding:8px;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-radius:18px;box-shadow:0 10px 30px rgba(11,79,108,.28);transform:translateY(130%);transition:transform .3s ease}
 .actbar.show{transform:none}
 .actbar .btn{flex:1;justify-content:center;padding:.85em .6em}
 @media (max-width:760px){.actbar{display:flex}}
@@ -332,3 +338,131 @@ section{position:relative}
   .js .reveal{opacity:1;transform:none}
 }
 @media print{.site-head,.actbar,.hero-live,.lb{display:none!important}}
+
+
+/* ===================== Phone layout ===================== */
+@media (max-width:760px){
+  :root{--gut:18px;--r-panel:18px}
+  body{font-size:1rem}
+  h2{font-size:clamp(1.65rem,1.2rem + 2.4vw,2.1rem)}
+  .lede{font-size:1.08rem}
+  .sec{padding:52px 0}
+  .sec-head{gap:10px;margin-bottom:22px}
+  .site-head .wrap{height:62px}
+  .brand img{width:40px;height:40px}
+  .nav{inset:62px 0 auto 0}
+  html{scroll-padding-top:72px}
+
+  /* Hero: full-screen, content anchored to the bottom, live chips in one swipeable row */
+  .hero{min-height:calc(100svh - 62px);min-height:calc(100vh - 62px)}
+  @supports (height:100svh){.hero{min-height:calc(100svh - 62px)}}
+  .hero .hero-img{object-position:42% 50%}
+  .hero::before{background:linear-gradient(180deg,rgba(8,40,56,.35) 0%,rgba(8,40,56,0) 22%,rgba(8,40,56,.25) 48%,rgba(8,40,56,.86) 100%)}
+  .hero .wrap{padding-top:70px;padding-bottom:64px}
+  .hero h1{font-size:clamp(2.35rem,1.6rem + 4vw,3rem);max-width:none}
+  .hero h1 .kicker{font-size:.98rem}
+  .hero .sub{font-size:1.04rem;margin-bottom:1.1em}
+  .hero .sub-more{display:none}
+  .hero-cta{display:grid;grid-template-columns:1fr;gap:10px}
+  .hero-cta .btn{justify-content:center;padding:1em 1.1em}
+  .hero-live{top:14px;left:0;right:0;max-width:none;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:0 var(--gut);gap:6px}
+  .hero-live::-webkit-scrollbar{display:none}
+  .chip{font-size:.8rem;padding:.4em .75em;white-space:nowrap;flex:none}
+
+  /* Generic swipe rows: cards scroll sideways and the next one peeks in */
+  .swipe{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-left:calc(-1 * var(--gut));margin-right:calc(-1 * var(--gut));padding:4px var(--gut) 16px;scroll-padding-left:var(--gut);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .swipe::-webkit-scrollbar{display:none}
+  .swipe > *{flex:0 0 82%;scroll-snap-align:start;min-width:0}
+
+  /* Rates rail becomes swipeable price cards */
+  .rates-rail{margin-top:-40px}
+  .rail.swipe{background:none;box-shadow:none;border-radius:0;overflow-x:auto}
+  .rail.swipe > a{flex-basis:58%;background:var(--paper);border:0;border-radius:16px;box-shadow:var(--shadow);padding:14px 14px 12px}
+  .rail.swipe > a:last-child{grid-column:auto}
+  .rail .pr{font-size:1.3rem}
+
+  .split{gap:26px}
+  .photo-stack{aspect-ratio:4/3.4;gap:8px}
+  .facts{margin:14px 0 20px}
+  .facts li{font-size:.86rem}
+
+  /* Planner */
+  .pl-panel{padding:18px 16px}
+  .opts{grid-template-columns:1fr;gap:8px;margin-bottom:18px}
+  .opt label{padding:11px 12px 10px;border-radius:12px}
+  .opt .d{font-size:.82rem}
+  .row{grid-template-columns:1fr 1fr;gap:10px}
+  .row .f-guests{grid-column:1/-1}
+  .field input{padding:.6em .7em;font-size:1rem}
+  .receipt{position:static}
+  .receipt .top{padding:16px 18px}
+  .receipt .body{padding:14px 18px 18px}
+  .total strong{font-size:1.75rem}
+
+  /* Home room cards swipe */
+  .room-cards.swipe > *{flex-basis:80%}
+
+  /* Free-to-use: compact 2-up tiles */
+  .amen{grid-template-columns:1fr 1fr;gap:8px}
+  .amen li{flex-direction:column;align-items:flex-start;gap:8px;padding:12px;font-size:.92rem;line-height:1.3;border-radius:12px}
+  .amen svg{width:22px;height:22px}
+
+  /* Rooms page cards */
+  .room{padding:8px;gap:6px}
+  .room .info{padding:12px 10px 14px}
+  .room h2{font-size:1.5rem}
+  .price{font-size:1.7rem}
+  .track{aspect-ratio:4/3.2}
+  .c-btn{width:38px;height:38px}
+  .room .hero-cta{display:grid;grid-template-columns:1fr;gap:8px}
+  .room .hero-cta .btn{justify-content:center}
+
+  /* Galleries: two tidy columns */
+  .masonry,.masonry--home,.masonry--amen{columns:2;column-gap:8px}
+  .masonry figure{margin-bottom:8px;border-radius:10px}
+  .masonry--home figure:nth-child(n+9){display:none}
+  .filters{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(-1 * var(--gut)) 16px;padding:2px var(--gut) 6px;scrollbar-width:none}
+  .filters::-webkit-scrollbar{display:none}
+  .filters button{flex:none;padding:.5em .9em;font-size:.9rem}
+
+  .hall-grid{gap:8px;grid-auto-rows:110px}
+
+  /* Reviews swipe */
+  .quotes.swipe > *{flex-basis:86%}
+  .quote{padding:20px}
+  .quote blockquote{font-size:1.06rem}
+
+  /* Location */
+  .near li{flex-direction:column;gap:2px;padding:10px 0}
+  .near li span:last-child{font-size:.88rem}
+  .map{aspect-ratio:1/1}
+  .contact-list a{word-break:break-word}
+  #location .hero-cta{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  #location .hero-cta .btn{justify-content:center;padding:.9em .6em;white-space:normal;text-align:center;font-size:.95rem}
+
+  /* FAQ */
+  .faq summary{padding:15px 46px 15px 16px;font-size:1rem}
+  .faq summary::after{right:16px}
+  .faq .a{padding:0 16px 16px}
+
+  /* Guide */
+  .places.swipe > *{flex-basis:84%}
+  .steps li{padding-left:46px}
+  #getting-here .photo{aspect-ratio:4/3}
+
+  .page-head{padding:28px 0 14px}
+  .page-head h1{font-size:clamp(1.9rem,1.4rem + 3vw,2.4rem)}
+  .crumbs{margin-bottom:10px}
+
+  .cta-band{padding:26px 20px;border-radius:18px}
+  .cta-band .acts{display:grid;grid-template-columns:1fr;gap:8px}
+  .cta-band .btn{justify-content:center}
+
+  .site-foot{padding:44px 0 calc(110px + env(safe-area-inset-bottom))}
+  .foot-grid{gap:26px}
+  .site-foot ul{gap:10px}
+}
+@media (max-width:380px){
+  .rail.swipe > a{flex-basis:64%}
+  .hero h1{font-size:2.2rem}
+}
