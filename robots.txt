@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://resortdefiel.github.io/sitemap.xml

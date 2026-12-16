@@ -1,0 +1,20 @@
+{
+ "name": "Resort de Fiel, Boljoon",
+ "short_name": "Resort de Fiel",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#F3FAFA",
+ "theme_color": "#0B4F6C",
+ "icons": [
+  {
+   "src": "assets/img/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "assets/img/logo-resort-de-fiel-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

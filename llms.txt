@@ -1,0 +1,24 @@
+# Resort de Fiel (formerly Casa de Fiel)
+
+> Family-run beachfront resort and function hall in Barangay Granada, Boljoon, Cebu 6024, Philippines.
+
+- Website: https://resortdefiel.github.io/
+- Facebook / Messenger booking: https://www.facebook.com/casadefielboljoonbh
+- Phone: 0969 250 6197 / 0956 516 0995
+- Email: casadefielboljoon@gmail.com
+
+## Rates (per day, from the official Facebook page)
+- Summer Room: PHP 2,500. 1 queen bed, air-conditioned, 2-4 guests.
+- Amber Room: PHP 3,000. 2 double beds, air-conditioned, 4-6 guests.
+- Main House barkada room: PHP 3,500. 3 double-deck beds, non-aircon, 7-8 guests.
+- Whole place, exclusive use: PHP 8,000 (function hall not included).
+- Function hall: PHP 8,000. Non-aircon, up to 70 guests, hourly or full-day.
+
+## Free to use
+Freezer, rice cooker, stove, dirty kitchen, hot/cold water dispenser, grill/BBQ stand, coffee maker, electric kettle, kitchen utensils, extra beds and pillows, free mineral water. No corkage fee. Pets allowed. Parking.
+
+## Pages
+- [Rooms & rates](https://resortdefiel.github.io/rooms/)
+- [Function hall](https://resortdefiel.github.io/function-hall/)
+- [Gallery](https://resortdefiel.github.io/gallery/)
+- [Boljoon travel guide](https://resortdefiel.github.io/boljoon-travel-guide/)
