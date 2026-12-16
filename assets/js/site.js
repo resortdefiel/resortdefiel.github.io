@@ -234,7 +234,7 @@
   $$("a[data-msg]").forEach(function (a) {
     a.addEventListener("click", function () {
       var t = a.getAttribute("data-msg");
-      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(function () { toast("Message copied. Paste it in Messenger."); }).catch(function () {});
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(function () { toast("Opening Messenger. If the message box is empty, paste. We copied it for you."); }).catch(function () {});
     });
   });
 
